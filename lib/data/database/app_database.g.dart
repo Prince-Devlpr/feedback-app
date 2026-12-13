@@ -1,0 +1,2994 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_database.dart';
+
+// ignore_for_file: type=lint
+class $FeedbackUsersTable extends FeedbackUsers
+    with TableInfo<$FeedbackUsersTable, FeedbackUserRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FeedbackUsersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 120,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 3,
+      maxTextLength: 254,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contactMeta = const VerificationMeta(
+    'contact',
+  );
+  @override
+  late final GeneratedColumn<String> contact = GeneratedColumn<String>(
+    'contact',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 3,
+      maxTextLength: 40,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, email, contact, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'feedback_users';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FeedbackUserRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_emailMeta);
+    }
+    if (data.containsKey('contact')) {
+      context.handle(
+        _contactMeta,
+        contact.isAcceptableOrUnknown(data['contact']!, _contactMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contactMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FeedbackUserRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FeedbackUserRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      )!,
+      contact: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}contact'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FeedbackUsersTable createAlias(String alias) {
+    return $FeedbackUsersTable(attachedDatabase, alias);
+  }
+}
+
+class FeedbackUserRow extends DataClass implements Insertable<FeedbackUserRow> {
+  /// UUID v4, generated by the app rather than by SQLite so that the id is
+  /// known before the row is written and can be used for file names.
+  final String id;
+  final String name;
+  final String email;
+  final String contact;
+  final DateTime createdAt;
+  const FeedbackUserRow({
+    required this.id,
+    required this.name,
+    required this.email,
+    required this.contact,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['email'] = Variable<String>(email);
+    map['contact'] = Variable<String>(contact);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  FeedbackUsersCompanion toCompanion(bool nullToAbsent) {
+    return FeedbackUsersCompanion(
+      id: Value(id),
+      name: Value(name),
+      email: Value(email),
+      contact: Value(contact),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory FeedbackUserRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FeedbackUserRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      email: serializer.fromJson<String>(json['email']),
+      contact: serializer.fromJson<String>(json['contact']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'email': serializer.toJson<String>(email),
+      'contact': serializer.toJson<String>(contact),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  FeedbackUserRow copyWith({
+    String? id,
+    String? name,
+    String? email,
+    String? contact,
+    DateTime? createdAt,
+  }) => FeedbackUserRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    email: email ?? this.email,
+    contact: contact ?? this.contact,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  FeedbackUserRow copyWithCompanion(FeedbackUsersCompanion data) {
+    return FeedbackUserRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      email: data.email.present ? data.email.value : this.email,
+      contact: data.contact.present ? data.contact.value : this.contact,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FeedbackUserRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('email: $email, ')
+          ..write('contact: $contact, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, email, contact, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FeedbackUserRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.email == this.email &&
+          other.contact == this.contact &&
+          other.createdAt == this.createdAt);
+}
+
+class FeedbackUsersCompanion extends UpdateCompanion<FeedbackUserRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> email;
+  final Value<String> contact;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const FeedbackUsersCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.email = const Value.absent(),
+    this.contact = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FeedbackUsersCompanion.insert({
+    required String id,
+    required String name,
+    required String email,
+    required String contact,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       email = Value(email),
+       contact = Value(contact),
+       createdAt = Value(createdAt);
+  static Insertable<FeedbackUserRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? email,
+    Expression<String>? contact,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (email != null) 'email': email,
+      if (contact != null) 'contact': contact,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FeedbackUsersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? email,
+    Value<String>? contact,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return FeedbackUsersCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      contact: contact ?? this.contact,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (contact.present) {
+      map['contact'] = Variable<String>(contact.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FeedbackUsersCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('email: $email, ')
+          ..write('contact: $contact, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BugReportsTable extends BugReports
+    with TableInfo<$BugReportsTable, BugReportRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BugReportsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES feedback_users (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deviceManufacturerMeta =
+      const VerificationMeta('deviceManufacturer');
+  @override
+  late final GeneratedColumn<String> deviceManufacturer =
+      GeneratedColumn<String>(
+        'device_manufacturer',
+        aliasedName,
+        false,
+        additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 120),
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _deviceModelMeta = const VerificationMeta(
+    'deviceModel',
+  );
+  @override
+  late final GeneratedColumn<String> deviceModel = GeneratedColumn<String>(
+    'device_model',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 120),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operatingSystemMeta = const VerificationMeta(
+    'operatingSystem',
+  );
+  @override
+  late final GeneratedColumn<String> operatingSystem = GeneratedColumn<String>(
+    'operating_system',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 60),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _osVersionMeta = const VerificationMeta(
+    'osVersion',
+  );
+  @override
+  late final GeneratedColumn<String> osVersion = GeneratedColumn<String>(
+    'os_version',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 60),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _appVersionMeta = const VerificationMeta(
+    'appVersion',
+  );
+  @override
+  late final GeneratedColumn<String> appVersion = GeneratedColumn<String>(
+    'app_version',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 60),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerEmailMeta = const VerificationMeta(
+    'ownerEmail',
+  );
+  @override
+  late final GeneratedColumn<String> ownerEmail = GeneratedColumn<String>(
+    'owner_email',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 254),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerNameMeta = const VerificationMeta(
+    'ownerName',
+  );
+  @override
+  late final GeneratedColumn<String> ownerName = GeneratedColumn<String>(
+    'owner_name',
+    aliasedName,
+    true,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 120),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    description,
+    deviceManufacturer,
+    deviceModel,
+    operatingSystem,
+    osVersion,
+    appVersion,
+    ownerEmail,
+    ownerName,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'bug_reports';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BugReportRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_descriptionMeta);
+    }
+    if (data.containsKey('device_manufacturer')) {
+      context.handle(
+        _deviceManufacturerMeta,
+        deviceManufacturer.isAcceptableOrUnknown(
+          data['device_manufacturer']!,
+          _deviceManufacturerMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceManufacturerMeta);
+    }
+    if (data.containsKey('device_model')) {
+      context.handle(
+        _deviceModelMeta,
+        deviceModel.isAcceptableOrUnknown(
+          data['device_model']!,
+          _deviceModelMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceModelMeta);
+    }
+    if (data.containsKey('operating_system')) {
+      context.handle(
+        _operatingSystemMeta,
+        operatingSystem.isAcceptableOrUnknown(
+          data['operating_system']!,
+          _operatingSystemMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operatingSystemMeta);
+    }
+    if (data.containsKey('os_version')) {
+      context.handle(
+        _osVersionMeta,
+        osVersion.isAcceptableOrUnknown(data['os_version']!, _osVersionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_osVersionMeta);
+    }
+    if (data.containsKey('app_version')) {
+      context.handle(
+        _appVersionMeta,
+        appVersion.isAcceptableOrUnknown(data['app_version']!, _appVersionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_appVersionMeta);
+    }
+    if (data.containsKey('owner_email')) {
+      context.handle(
+        _ownerEmailMeta,
+        ownerEmail.isAcceptableOrUnknown(data['owner_email']!, _ownerEmailMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerEmailMeta);
+    }
+    if (data.containsKey('owner_name')) {
+      context.handle(
+        _ownerNameMeta,
+        ownerName.isAcceptableOrUnknown(data['owner_name']!, _ownerNameMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BugReportRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BugReportRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      deviceManufacturer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_manufacturer'],
+      )!,
+      deviceModel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_model'],
+      )!,
+      operatingSystem: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operating_system'],
+      )!,
+      osVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}os_version'],
+      )!,
+      appVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app_version'],
+      )!,
+      ownerEmail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_email'],
+      )!,
+      ownerName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_name'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $BugReportsTable createAlias(String alias) {
+    return $BugReportsTable(attachedDatabase, alias);
+  }
+}
+
+class BugReportRow extends DataClass implements Insertable<BugReportRow> {
+  final String id;
+
+  /// Cascades, so deleting a submitter removes their reports.
+  final String userId;
+  final String description;
+  final String deviceManufacturer;
+  final String deviceModel;
+  final String operatingSystem;
+  final String osVersion;
+  final String appVersion;
+
+  /// The device owner signed in when the report was saved. Captured so the
+  /// CSV `Device Owner` column stays correct after an account switch, and so
+  /// reports remain attributable.
+  final String ownerEmail;
+  final String? ownerName;
+  final DateTime createdAt;
+  const BugReportRow({
+    required this.id,
+    required this.userId,
+    required this.description,
+    required this.deviceManufacturer,
+    required this.deviceModel,
+    required this.operatingSystem,
+    required this.osVersion,
+    required this.appVersion,
+    required this.ownerEmail,
+    this.ownerName,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    map['description'] = Variable<String>(description);
+    map['device_manufacturer'] = Variable<String>(deviceManufacturer);
+    map['device_model'] = Variable<String>(deviceModel);
+    map['operating_system'] = Variable<String>(operatingSystem);
+    map['os_version'] = Variable<String>(osVersion);
+    map['app_version'] = Variable<String>(appVersion);
+    map['owner_email'] = Variable<String>(ownerEmail);
+    if (!nullToAbsent || ownerName != null) {
+      map['owner_name'] = Variable<String>(ownerName);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  BugReportsCompanion toCompanion(bool nullToAbsent) {
+    return BugReportsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      description: Value(description),
+      deviceManufacturer: Value(deviceManufacturer),
+      deviceModel: Value(deviceModel),
+      operatingSystem: Value(operatingSystem),
+      osVersion: Value(osVersion),
+      appVersion: Value(appVersion),
+      ownerEmail: Value(ownerEmail),
+      ownerName: ownerName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ownerName),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory BugReportRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BugReportRow(
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      description: serializer.fromJson<String>(json['description']),
+      deviceManufacturer: serializer.fromJson<String>(
+        json['deviceManufacturer'],
+      ),
+      deviceModel: serializer.fromJson<String>(json['deviceModel']),
+      operatingSystem: serializer.fromJson<String>(json['operatingSystem']),
+      osVersion: serializer.fromJson<String>(json['osVersion']),
+      appVersion: serializer.fromJson<String>(json['appVersion']),
+      ownerEmail: serializer.fromJson<String>(json['ownerEmail']),
+      ownerName: serializer.fromJson<String?>(json['ownerName']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'description': serializer.toJson<String>(description),
+      'deviceManufacturer': serializer.toJson<String>(deviceManufacturer),
+      'deviceModel': serializer.toJson<String>(deviceModel),
+      'operatingSystem': serializer.toJson<String>(operatingSystem),
+      'osVersion': serializer.toJson<String>(osVersion),
+      'appVersion': serializer.toJson<String>(appVersion),
+      'ownerEmail': serializer.toJson<String>(ownerEmail),
+      'ownerName': serializer.toJson<String?>(ownerName),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  BugReportRow copyWith({
+    String? id,
+    String? userId,
+    String? description,
+    String? deviceManufacturer,
+    String? deviceModel,
+    String? operatingSystem,
+    String? osVersion,
+    String? appVersion,
+    String? ownerEmail,
+    Value<String?> ownerName = const Value.absent(),
+    DateTime? createdAt,
+  }) => BugReportRow(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    description: description ?? this.description,
+    deviceManufacturer: deviceManufacturer ?? this.deviceManufacturer,
+    deviceModel: deviceModel ?? this.deviceModel,
+    operatingSystem: operatingSystem ?? this.operatingSystem,
+    osVersion: osVersion ?? this.osVersion,
+    appVersion: appVersion ?? this.appVersion,
+    ownerEmail: ownerEmail ?? this.ownerEmail,
+    ownerName: ownerName.present ? ownerName.value : this.ownerName,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  BugReportRow copyWithCompanion(BugReportsCompanion data) {
+    return BugReportRow(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      deviceManufacturer: data.deviceManufacturer.present
+          ? data.deviceManufacturer.value
+          : this.deviceManufacturer,
+      deviceModel: data.deviceModel.present
+          ? data.deviceModel.value
+          : this.deviceModel,
+      operatingSystem: data.operatingSystem.present
+          ? data.operatingSystem.value
+          : this.operatingSystem,
+      osVersion: data.osVersion.present ? data.osVersion.value : this.osVersion,
+      appVersion: data.appVersion.present
+          ? data.appVersion.value
+          : this.appVersion,
+      ownerEmail: data.ownerEmail.present
+          ? data.ownerEmail.value
+          : this.ownerEmail,
+      ownerName: data.ownerName.present ? data.ownerName.value : this.ownerName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BugReportRow(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('description: $description, ')
+          ..write('deviceManufacturer: $deviceManufacturer, ')
+          ..write('deviceModel: $deviceModel, ')
+          ..write('operatingSystem: $operatingSystem, ')
+          ..write('osVersion: $osVersion, ')
+          ..write('appVersion: $appVersion, ')
+          ..write('ownerEmail: $ownerEmail, ')
+          ..write('ownerName: $ownerName, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    userId,
+    description,
+    deviceManufacturer,
+    deviceModel,
+    operatingSystem,
+    osVersion,
+    appVersion,
+    ownerEmail,
+    ownerName,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BugReportRow &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.description == this.description &&
+          other.deviceManufacturer == this.deviceManufacturer &&
+          other.deviceModel == this.deviceModel &&
+          other.operatingSystem == this.operatingSystem &&
+          other.osVersion == this.osVersion &&
+          other.appVersion == this.appVersion &&
+          other.ownerEmail == this.ownerEmail &&
+          other.ownerName == this.ownerName &&
+          other.createdAt == this.createdAt);
+}
+
+class BugReportsCompanion extends UpdateCompanion<BugReportRow> {
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String> description;
+  final Value<String> deviceManufacturer;
+  final Value<String> deviceModel;
+  final Value<String> operatingSystem;
+  final Value<String> osVersion;
+  final Value<String> appVersion;
+  final Value<String> ownerEmail;
+  final Value<String?> ownerName;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const BugReportsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.description = const Value.absent(),
+    this.deviceManufacturer = const Value.absent(),
+    this.deviceModel = const Value.absent(),
+    this.operatingSystem = const Value.absent(),
+    this.osVersion = const Value.absent(),
+    this.appVersion = const Value.absent(),
+    this.ownerEmail = const Value.absent(),
+    this.ownerName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BugReportsCompanion.insert({
+    required String id,
+    required String userId,
+    required String description,
+    required String deviceManufacturer,
+    required String deviceModel,
+    required String operatingSystem,
+    required String osVersion,
+    required String appVersion,
+    required String ownerEmail,
+    this.ownerName = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       userId = Value(userId),
+       description = Value(description),
+       deviceManufacturer = Value(deviceManufacturer),
+       deviceModel = Value(deviceModel),
+       operatingSystem = Value(operatingSystem),
+       osVersion = Value(osVersion),
+       appVersion = Value(appVersion),
+       ownerEmail = Value(ownerEmail),
+       createdAt = Value(createdAt);
+  static Insertable<BugReportRow> custom({
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? description,
+    Expression<String>? deviceManufacturer,
+    Expression<String>? deviceModel,
+    Expression<String>? operatingSystem,
+    Expression<String>? osVersion,
+    Expression<String>? appVersion,
+    Expression<String>? ownerEmail,
+    Expression<String>? ownerName,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (description != null) 'description': description,
+      if (deviceManufacturer != null) 'device_manufacturer': deviceManufacturer,
+      if (deviceModel != null) 'device_model': deviceModel,
+      if (operatingSystem != null) 'operating_system': operatingSystem,
+      if (osVersion != null) 'os_version': osVersion,
+      if (appVersion != null) 'app_version': appVersion,
+      if (ownerEmail != null) 'owner_email': ownerEmail,
+      if (ownerName != null) 'owner_name': ownerName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BugReportsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String>? description,
+    Value<String>? deviceManufacturer,
+    Value<String>? deviceModel,
+    Value<String>? operatingSystem,
+    Value<String>? osVersion,
+    Value<String>? appVersion,
+    Value<String>? ownerEmail,
+    Value<String?>? ownerName,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return BugReportsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      description: description ?? this.description,
+      deviceManufacturer: deviceManufacturer ?? this.deviceManufacturer,
+      deviceModel: deviceModel ?? this.deviceModel,
+      operatingSystem: operatingSystem ?? this.operatingSystem,
+      osVersion: osVersion ?? this.osVersion,
+      appVersion: appVersion ?? this.appVersion,
+      ownerEmail: ownerEmail ?? this.ownerEmail,
+      ownerName: ownerName ?? this.ownerName,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (deviceManufacturer.present) {
+      map['device_manufacturer'] = Variable<String>(deviceManufacturer.value);
+    }
+    if (deviceModel.present) {
+      map['device_model'] = Variable<String>(deviceModel.value);
+    }
+    if (operatingSystem.present) {
+      map['operating_system'] = Variable<String>(operatingSystem.value);
+    }
+    if (osVersion.present) {
+      map['os_version'] = Variable<String>(osVersion.value);
+    }
+    if (appVersion.present) {
+      map['app_version'] = Variable<String>(appVersion.value);
+    }
+    if (ownerEmail.present) {
+      map['owner_email'] = Variable<String>(ownerEmail.value);
+    }
+    if (ownerName.present) {
+      map['owner_name'] = Variable<String>(ownerName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BugReportsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('description: $description, ')
+          ..write('deviceManufacturer: $deviceManufacturer, ')
+          ..write('deviceModel: $deviceModel, ')
+          ..write('operatingSystem: $operatingSystem, ')
+          ..write('osVersion: $osVersion, ')
+          ..write('appVersion: $appVersion, ')
+          ..write('ownerEmail: $ownerEmail, ')
+          ..write('ownerName: $ownerName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaAttachmentsTable extends MediaAttachments
+    with TableInfo<$MediaAttachmentsTable, MediaAttachmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaAttachmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bugReportIdMeta = const VerificationMeta(
+    'bugReportId',
+  );
+  @override
+  late final GeneratedColumn<String> bugReportId = GeneratedColumn<String>(
+    'bug_report_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES bug_reports (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _filePathMeta = const VerificationMeta(
+    'filePath',
+  );
+  @override
+  late final GeneratedColumn<String> filePath = GeneratedColumn<String>(
+    'file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta(
+    'fileName',
+  );
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 160),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<MediaType, String> mediaType =
+      GeneratedColumn<String>(
+        'media_type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<MediaType>($MediaAttachmentsTable.$convertermediaType);
+  static const VerificationMeta _fileSizeMeta = const VerificationMeta(
+    'fileSize',
+  );
+  @override
+  late final GeneratedColumn<int> fileSize = GeneratedColumn<int>(
+    'file_size',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicUriMeta = const VerificationMeta(
+    'publicUri',
+  );
+  @override
+  late final GeneratedColumn<String> publicUri = GeneratedColumn<String>(
+    'public_uri',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _publicFileNameMeta = const VerificationMeta(
+    'publicFileName',
+  );
+  @override
+  late final GeneratedColumn<String> publicFileName = GeneratedColumn<String>(
+    'public_file_name',
+    aliasedName,
+    true,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 160),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    bugReportId,
+    filePath,
+    fileName,
+    mediaType,
+    fileSize,
+    publicUri,
+    publicFileName,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_attachments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaAttachmentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('bug_report_id')) {
+      context.handle(
+        _bugReportIdMeta,
+        bugReportId.isAcceptableOrUnknown(
+          data['bug_report_id']!,
+          _bugReportIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_bugReportIdMeta);
+    }
+    if (data.containsKey('file_path')) {
+      context.handle(
+        _filePathMeta,
+        filePath.isAcceptableOrUnknown(data['file_path']!, _filePathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_filePathMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('file_size')) {
+      context.handle(
+        _fileSizeMeta,
+        fileSize.isAcceptableOrUnknown(data['file_size']!, _fileSizeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileSizeMeta);
+    }
+    if (data.containsKey('public_uri')) {
+      context.handle(
+        _publicUriMeta,
+        publicUri.isAcceptableOrUnknown(data['public_uri']!, _publicUriMeta),
+      );
+    }
+    if (data.containsKey('public_file_name')) {
+      context.handle(
+        _publicFileNameMeta,
+        publicFileName.isAcceptableOrUnknown(
+          data['public_file_name']!,
+          _publicFileNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaAttachmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaAttachmentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      bugReportId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bug_report_id'],
+      )!,
+      filePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_path'],
+      )!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      mediaType: $MediaAttachmentsTable.$convertermediaType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}media_type'],
+        )!,
+      ),
+      fileSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_size'],
+      )!,
+      publicUri: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}public_uri'],
+      ),
+      publicFileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}public_file_name'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MediaAttachmentsTable createAlias(String alias) {
+    return $MediaAttachmentsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<MediaType, String, String> $convertermediaType =
+      const EnumNameConverter<MediaType>(MediaType.values);
+}
+
+class MediaAttachmentRow extends DataClass
+    implements Insertable<MediaAttachmentRow> {
+  final String id;
+  final String bugReportId;
+
+  /// Absolute path of the app-private copy (the source of truth).
+  final String filePath;
+  final String fileName;
+  final MediaType mediaType;
+  final int fileSize;
+
+  /// `content://` URI of the copy in the public `Download` folder, or null
+  /// when that copy could not be created.
+  final String? publicUri;
+
+  /// File name used in the public folder. MediaStore may append a suffix on a
+  /// name clash, so the effective name is stored to make deletion reliable.
+  final String? publicFileName;
+  final DateTime createdAt;
+  const MediaAttachmentRow({
+    required this.id,
+    required this.bugReportId,
+    required this.filePath,
+    required this.fileName,
+    required this.mediaType,
+    required this.fileSize,
+    this.publicUri,
+    this.publicFileName,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['bug_report_id'] = Variable<String>(bugReportId);
+    map['file_path'] = Variable<String>(filePath);
+    map['file_name'] = Variable<String>(fileName);
+    {
+      map['media_type'] = Variable<String>(
+        $MediaAttachmentsTable.$convertermediaType.toSql(mediaType),
+      );
+    }
+    map['file_size'] = Variable<int>(fileSize);
+    if (!nullToAbsent || publicUri != null) {
+      map['public_uri'] = Variable<String>(publicUri);
+    }
+    if (!nullToAbsent || publicFileName != null) {
+      map['public_file_name'] = Variable<String>(publicFileName);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  MediaAttachmentsCompanion toCompanion(bool nullToAbsent) {
+    return MediaAttachmentsCompanion(
+      id: Value(id),
+      bugReportId: Value(bugReportId),
+      filePath: Value(filePath),
+      fileName: Value(fileName),
+      mediaType: Value(mediaType),
+      fileSize: Value(fileSize),
+      publicUri: publicUri == null && nullToAbsent
+          ? const Value.absent()
+          : Value(publicUri),
+      publicFileName: publicFileName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(publicFileName),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory MediaAttachmentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaAttachmentRow(
+      id: serializer.fromJson<String>(json['id']),
+      bugReportId: serializer.fromJson<String>(json['bugReportId']),
+      filePath: serializer.fromJson<String>(json['filePath']),
+      fileName: serializer.fromJson<String>(json['fileName']),
+      mediaType: $MediaAttachmentsTable.$convertermediaType.fromJson(
+        serializer.fromJson<String>(json['mediaType']),
+      ),
+      fileSize: serializer.fromJson<int>(json['fileSize']),
+      publicUri: serializer.fromJson<String?>(json['publicUri']),
+      publicFileName: serializer.fromJson<String?>(json['publicFileName']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'bugReportId': serializer.toJson<String>(bugReportId),
+      'filePath': serializer.toJson<String>(filePath),
+      'fileName': serializer.toJson<String>(fileName),
+      'mediaType': serializer.toJson<String>(
+        $MediaAttachmentsTable.$convertermediaType.toJson(mediaType),
+      ),
+      'fileSize': serializer.toJson<int>(fileSize),
+      'publicUri': serializer.toJson<String?>(publicUri),
+      'publicFileName': serializer.toJson<String?>(publicFileName),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  MediaAttachmentRow copyWith({
+    String? id,
+    String? bugReportId,
+    String? filePath,
+    String? fileName,
+    MediaType? mediaType,
+    int? fileSize,
+    Value<String?> publicUri = const Value.absent(),
+    Value<String?> publicFileName = const Value.absent(),
+    DateTime? createdAt,
+  }) => MediaAttachmentRow(
+    id: id ?? this.id,
+    bugReportId: bugReportId ?? this.bugReportId,
+    filePath: filePath ?? this.filePath,
+    fileName: fileName ?? this.fileName,
+    mediaType: mediaType ?? this.mediaType,
+    fileSize: fileSize ?? this.fileSize,
+    publicUri: publicUri.present ? publicUri.value : this.publicUri,
+    publicFileName: publicFileName.present
+        ? publicFileName.value
+        : this.publicFileName,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  MediaAttachmentRow copyWithCompanion(MediaAttachmentsCompanion data) {
+    return MediaAttachmentRow(
+      id: data.id.present ? data.id.value : this.id,
+      bugReportId: data.bugReportId.present
+          ? data.bugReportId.value
+          : this.bugReportId,
+      filePath: data.filePath.present ? data.filePath.value : this.filePath,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      mediaType: data.mediaType.present ? data.mediaType.value : this.mediaType,
+      fileSize: data.fileSize.present ? data.fileSize.value : this.fileSize,
+      publicUri: data.publicUri.present ? data.publicUri.value : this.publicUri,
+      publicFileName: data.publicFileName.present
+          ? data.publicFileName.value
+          : this.publicFileName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaAttachmentRow(')
+          ..write('id: $id, ')
+          ..write('bugReportId: $bugReportId, ')
+          ..write('filePath: $filePath, ')
+          ..write('fileName: $fileName, ')
+          ..write('mediaType: $mediaType, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('publicUri: $publicUri, ')
+          ..write('publicFileName: $publicFileName, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    bugReportId,
+    filePath,
+    fileName,
+    mediaType,
+    fileSize,
+    publicUri,
+    publicFileName,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaAttachmentRow &&
+          other.id == this.id &&
+          other.bugReportId == this.bugReportId &&
+          other.filePath == this.filePath &&
+          other.fileName == this.fileName &&
+          other.mediaType == this.mediaType &&
+          other.fileSize == this.fileSize &&
+          other.publicUri == this.publicUri &&
+          other.publicFileName == this.publicFileName &&
+          other.createdAt == this.createdAt);
+}
+
+class MediaAttachmentsCompanion extends UpdateCompanion<MediaAttachmentRow> {
+  final Value<String> id;
+  final Value<String> bugReportId;
+  final Value<String> filePath;
+  final Value<String> fileName;
+  final Value<MediaType> mediaType;
+  final Value<int> fileSize;
+  final Value<String?> publicUri;
+  final Value<String?> publicFileName;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const MediaAttachmentsCompanion({
+    this.id = const Value.absent(),
+    this.bugReportId = const Value.absent(),
+    this.filePath = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.mediaType = const Value.absent(),
+    this.fileSize = const Value.absent(),
+    this.publicUri = const Value.absent(),
+    this.publicFileName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaAttachmentsCompanion.insert({
+    required String id,
+    required String bugReportId,
+    required String filePath,
+    required String fileName,
+    required MediaType mediaType,
+    required int fileSize,
+    this.publicUri = const Value.absent(),
+    this.publicFileName = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       bugReportId = Value(bugReportId),
+       filePath = Value(filePath),
+       fileName = Value(fileName),
+       mediaType = Value(mediaType),
+       fileSize = Value(fileSize),
+       createdAt = Value(createdAt);
+  static Insertable<MediaAttachmentRow> custom({
+    Expression<String>? id,
+    Expression<String>? bugReportId,
+    Expression<String>? filePath,
+    Expression<String>? fileName,
+    Expression<String>? mediaType,
+    Expression<int>? fileSize,
+    Expression<String>? publicUri,
+    Expression<String>? publicFileName,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (bugReportId != null) 'bug_report_id': bugReportId,
+      if (filePath != null) 'file_path': filePath,
+      if (fileName != null) 'file_name': fileName,
+      if (mediaType != null) 'media_type': mediaType,
+      if (fileSize != null) 'file_size': fileSize,
+      if (publicUri != null) 'public_uri': publicUri,
+      if (publicFileName != null) 'public_file_name': publicFileName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaAttachmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? bugReportId,
+    Value<String>? filePath,
+    Value<String>? fileName,
+    Value<MediaType>? mediaType,
+    Value<int>? fileSize,
+    Value<String?>? publicUri,
+    Value<String?>? publicFileName,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return MediaAttachmentsCompanion(
+      id: id ?? this.id,
+      bugReportId: bugReportId ?? this.bugReportId,
+      filePath: filePath ?? this.filePath,
+      fileName: fileName ?? this.fileName,
+      mediaType: mediaType ?? this.mediaType,
+      fileSize: fileSize ?? this.fileSize,
+      publicUri: publicUri ?? this.publicUri,
+      publicFileName: publicFileName ?? this.publicFileName,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (bugReportId.present) {
+      map['bug_report_id'] = Variable<String>(bugReportId.value);
+    }
+    if (filePath.present) {
+      map['file_path'] = Variable<String>(filePath.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (mediaType.present) {
+      map['media_type'] = Variable<String>(
+        $MediaAttachmentsTable.$convertermediaType.toSql(mediaType.value),
+      );
+    }
+    if (fileSize.present) {
+      map['file_size'] = Variable<int>(fileSize.value);
+    }
+    if (publicUri.present) {
+      map['public_uri'] = Variable<String>(publicUri.value);
+    }
+    if (publicFileName.present) {
+      map['public_file_name'] = Variable<String>(publicFileName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaAttachmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('bugReportId: $bugReportId, ')
+          ..write('filePath: $filePath, ')
+          ..write('fileName: $fileName, ')
+          ..write('mediaType: $mediaType, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('publicUri: $publicUri, ')
+          ..write('publicFileName: $publicFileName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $FeedbackUsersTable feedbackUsers = $FeedbackUsersTable(this);
+  late final $BugReportsTable bugReports = $BugReportsTable(this);
+  late final $MediaAttachmentsTable mediaAttachments = $MediaAttachmentsTable(
+    this,
+  );
+  late final Index idxFeedbackUsersEmail = Index(
+    'idx_feedback_users_email',
+    'CREATE INDEX idx_feedback_users_email ON feedback_users (email)',
+  );
+  late final Index idxBugReportsCreatedAt = Index(
+    'idx_bug_reports_created_at',
+    'CREATE INDEX idx_bug_reports_created_at ON bug_reports (created_at)',
+  );
+  late final Index idxBugReportsUserId = Index(
+    'idx_bug_reports_user_id',
+    'CREATE INDEX idx_bug_reports_user_id ON bug_reports (user_id)',
+  );
+  late final Index idxMediaAttachmentsReport = Index(
+    'idx_media_attachments_report',
+    'CREATE INDEX idx_media_attachments_report ON media_attachments (bug_report_id)',
+  );
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    feedbackUsers,
+    bugReports,
+    mediaAttachments,
+    idxFeedbackUsersEmail,
+    idxBugReportsCreatedAt,
+    idxBugReportsUserId,
+    idxMediaAttachmentsReport,
+  ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'feedback_users',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('bug_reports', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'bug_reports',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('media_attachments', kind: UpdateKind.delete)],
+    ),
+  ]);
+}
+
+typedef $$FeedbackUsersTableCreateCompanionBuilder =
+    FeedbackUsersCompanion Function({
+      required String id,
+      required String name,
+      required String email,
+      required String contact,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$FeedbackUsersTableUpdateCompanionBuilder =
+    FeedbackUsersCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> email,
+      Value<String> contact,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$FeedbackUsersTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $FeedbackUsersTable, FeedbackUserRow> {
+  $$FeedbackUsersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$BugReportsTable, List<BugReportRow>>
+  _bugReportsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.bugReports,
+    aliasName: 'feedback_users__id__bug_reports__user_id',
+  );
+
+  $$BugReportsTableProcessedTableManager get bugReportsRefs {
+    final manager = $$BugReportsTableTableManager(
+      $_db,
+      $_db.bugReports,
+    ).filter((f) => f.userId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_bugReportsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$FeedbackUsersTableFilterComposer
+    extends Composer<_$AppDatabase, $FeedbackUsersTable> {
+  $$FeedbackUsersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contact => $composableBuilder(
+    column: $table.contact,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> bugReportsRefs(
+    Expression<bool> Function($$BugReportsTableFilterComposer f) f,
+  ) {
+    final $$BugReportsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.bugReports,
+      getReferencedColumn: (t) => t.userId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BugReportsTableFilterComposer(
+            $db: $db,
+            $table: $db.bugReports,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$FeedbackUsersTableOrderingComposer
+    extends Composer<_$AppDatabase, $FeedbackUsersTable> {
+  $$FeedbackUsersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contact => $composableBuilder(
+    column: $table.contact,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FeedbackUsersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FeedbackUsersTable> {
+  $$FeedbackUsersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get contact =>
+      $composableBuilder(column: $table.contact, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> bugReportsRefs<T extends Object>(
+    Expression<T> Function($$BugReportsTableAnnotationComposer a) f,
+  ) {
+    final $$BugReportsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.bugReports,
+      getReferencedColumn: (t) => t.userId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BugReportsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.bugReports,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$FeedbackUsersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FeedbackUsersTable,
+          FeedbackUserRow,
+          $$FeedbackUsersTableFilterComposer,
+          $$FeedbackUsersTableOrderingComposer,
+          $$FeedbackUsersTableAnnotationComposer,
+          $$FeedbackUsersTableCreateCompanionBuilder,
+          $$FeedbackUsersTableUpdateCompanionBuilder,
+          (FeedbackUserRow, $$FeedbackUsersTableReferences),
+          FeedbackUserRow,
+          PrefetchHooks Function({bool bugReportsRefs})
+        > {
+  $$FeedbackUsersTableTableManager(_$AppDatabase db, $FeedbackUsersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FeedbackUsersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FeedbackUsersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FeedbackUsersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> email = const Value.absent(),
+                Value<String> contact = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FeedbackUsersCompanion(
+                id: id,
+                name: name,
+                email: email,
+                contact: contact,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required String email,
+                required String contact,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => FeedbackUsersCompanion.insert(
+                id: id,
+                name: name,
+                email: email,
+                contact: contact,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$FeedbackUsersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({bugReportsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (bugReportsRefs) db.bugReports],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (bugReportsRefs)
+                    await $_getPrefetchedData<
+                      FeedbackUserRow,
+                      $FeedbackUsersTable,
+                      BugReportRow
+                    >(
+                      currentTable: table,
+                      referencedTable: $$FeedbackUsersTableReferences
+                          ._bugReportsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$FeedbackUsersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).bugReportsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.userId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$FeedbackUsersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FeedbackUsersTable,
+      FeedbackUserRow,
+      $$FeedbackUsersTableFilterComposer,
+      $$FeedbackUsersTableOrderingComposer,
+      $$FeedbackUsersTableAnnotationComposer,
+      $$FeedbackUsersTableCreateCompanionBuilder,
+      $$FeedbackUsersTableUpdateCompanionBuilder,
+      (FeedbackUserRow, $$FeedbackUsersTableReferences),
+      FeedbackUserRow,
+      PrefetchHooks Function({bool bugReportsRefs})
+    >;
+typedef $$BugReportsTableCreateCompanionBuilder =
+    BugReportsCompanion Function({
+      required String id,
+      required String userId,
+      required String description,
+      required String deviceManufacturer,
+      required String deviceModel,
+      required String operatingSystem,
+      required String osVersion,
+      required String appVersion,
+      required String ownerEmail,
+      Value<String?> ownerName,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$BugReportsTableUpdateCompanionBuilder =
+    BugReportsCompanion Function({
+      Value<String> id,
+      Value<String> userId,
+      Value<String> description,
+      Value<String> deviceManufacturer,
+      Value<String> deviceModel,
+      Value<String> operatingSystem,
+      Value<String> osVersion,
+      Value<String> appVersion,
+      Value<String> ownerEmail,
+      Value<String?> ownerName,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$BugReportsTableReferences
+    extends BaseReferences<_$AppDatabase, $BugReportsTable, BugReportRow> {
+  $$BugReportsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $FeedbackUsersTable _userIdTable(_$AppDatabase db) =>
+      db.feedbackUsers.createAlias('bug_reports__user_id__feedback_users__id');
+
+  $$FeedbackUsersTableProcessedTableManager get userId {
+    final $_column = $_itemColumn<String>('user_id')!;
+
+    final manager = $$FeedbackUsersTableTableManager(
+      $_db,
+      $_db.feedbackUsers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_userIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$MediaAttachmentsTable, List<MediaAttachmentRow>>
+  _mediaAttachmentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.mediaAttachments,
+    aliasName: 'bug_reports__id__media_attachments__bug_report_id',
+  );
+
+  $$MediaAttachmentsTableProcessedTableManager get mediaAttachmentsRefs {
+    final manager = $$MediaAttachmentsTableTableManager(
+      $_db,
+      $_db.mediaAttachments,
+    ).filter((f) => f.bugReportId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _mediaAttachmentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$BugReportsTableFilterComposer
+    extends Composer<_$AppDatabase, $BugReportsTable> {
+  $$BugReportsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceManufacturer => $composableBuilder(
+    column: $table.deviceManufacturer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceModel => $composableBuilder(
+    column: $table.deviceModel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operatingSystem => $composableBuilder(
+    column: $table.operatingSystem,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get osVersion => $composableBuilder(
+    column: $table.osVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerEmail => $composableBuilder(
+    column: $table.ownerEmail,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerName => $composableBuilder(
+    column: $table.ownerName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$FeedbackUsersTableFilterComposer get userId {
+    final $$FeedbackUsersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.userId,
+      referencedTable: $db.feedbackUsers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FeedbackUsersTableFilterComposer(
+            $db: $db,
+            $table: $db.feedbackUsers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> mediaAttachmentsRefs(
+    Expression<bool> Function($$MediaAttachmentsTableFilterComposer f) f,
+  ) {
+    final $$MediaAttachmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaAttachments,
+      getReferencedColumn: (t) => t.bugReportId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAttachmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAttachments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BugReportsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BugReportsTable> {
+  $$BugReportsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceManufacturer => $composableBuilder(
+    column: $table.deviceManufacturer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceModel => $composableBuilder(
+    column: $table.deviceModel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operatingSystem => $composableBuilder(
+    column: $table.operatingSystem,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get osVersion => $composableBuilder(
+    column: $table.osVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerEmail => $composableBuilder(
+    column: $table.ownerEmail,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerName => $composableBuilder(
+    column: $table.ownerName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$FeedbackUsersTableOrderingComposer get userId {
+    final $$FeedbackUsersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.userId,
+      referencedTable: $db.feedbackUsers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FeedbackUsersTableOrderingComposer(
+            $db: $db,
+            $table: $db.feedbackUsers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BugReportsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BugReportsTable> {
+  $$BugReportsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get deviceManufacturer => $composableBuilder(
+    column: $table.deviceManufacturer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get deviceModel => $composableBuilder(
+    column: $table.deviceModel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get operatingSystem => $composableBuilder(
+    column: $table.operatingSystem,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get osVersion =>
+      $composableBuilder(column: $table.osVersion, builder: (column) => column);
+
+  GeneratedColumn<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ownerEmail => $composableBuilder(
+    column: $table.ownerEmail,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ownerName =>
+      $composableBuilder(column: $table.ownerName, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$FeedbackUsersTableAnnotationComposer get userId {
+    final $$FeedbackUsersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.userId,
+      referencedTable: $db.feedbackUsers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FeedbackUsersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.feedbackUsers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> mediaAttachmentsRefs<T extends Object>(
+    Expression<T> Function($$MediaAttachmentsTableAnnotationComposer a) f,
+  ) {
+    final $$MediaAttachmentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaAttachments,
+      getReferencedColumn: (t) => t.bugReportId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAttachmentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAttachments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BugReportsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BugReportsTable,
+          BugReportRow,
+          $$BugReportsTableFilterComposer,
+          $$BugReportsTableOrderingComposer,
+          $$BugReportsTableAnnotationComposer,
+          $$BugReportsTableCreateCompanionBuilder,
+          $$BugReportsTableUpdateCompanionBuilder,
+          (BugReportRow, $$BugReportsTableReferences),
+          BugReportRow,
+          PrefetchHooks Function({bool userId, bool mediaAttachmentsRefs})
+        > {
+  $$BugReportsTableTableManager(_$AppDatabase db, $BugReportsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BugReportsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BugReportsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BugReportsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> deviceManufacturer = const Value.absent(),
+                Value<String> deviceModel = const Value.absent(),
+                Value<String> operatingSystem = const Value.absent(),
+                Value<String> osVersion = const Value.absent(),
+                Value<String> appVersion = const Value.absent(),
+                Value<String> ownerEmail = const Value.absent(),
+                Value<String?> ownerName = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BugReportsCompanion(
+                id: id,
+                userId: userId,
+                description: description,
+                deviceManufacturer: deviceManufacturer,
+                deviceModel: deviceModel,
+                operatingSystem: operatingSystem,
+                osVersion: osVersion,
+                appVersion: appVersion,
+                ownerEmail: ownerEmail,
+                ownerName: ownerName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String userId,
+                required String description,
+                required String deviceManufacturer,
+                required String deviceModel,
+                required String operatingSystem,
+                required String osVersion,
+                required String appVersion,
+                required String ownerEmail,
+                Value<String?> ownerName = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => BugReportsCompanion.insert(
+                id: id,
+                userId: userId,
+                description: description,
+                deviceManufacturer: deviceManufacturer,
+                deviceModel: deviceModel,
+                operatingSystem: operatingSystem,
+                osVersion: osVersion,
+                appVersion: appVersion,
+                ownerEmail: ownerEmail,
+                ownerName: ownerName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$BugReportsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({userId = false, mediaAttachmentsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (mediaAttachmentsRefs) db.mediaAttachments,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (userId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.userId,
+                                    referencedTable: $$BugReportsTableReferences
+                                        ._userIdTable(db),
+                                    referencedColumn:
+                                        $$BugReportsTableReferences
+                                            ._userIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (mediaAttachmentsRefs)
+                        await $_getPrefetchedData<
+                          BugReportRow,
+                          $BugReportsTable,
+                          MediaAttachmentRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BugReportsTableReferences
+                              ._mediaAttachmentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BugReportsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).mediaAttachmentsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.bugReportId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$BugReportsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BugReportsTable,
+      BugReportRow,
+      $$BugReportsTableFilterComposer,
+      $$BugReportsTableOrderingComposer,
+      $$BugReportsTableAnnotationComposer,
+      $$BugReportsTableCreateCompanionBuilder,
+      $$BugReportsTableUpdateCompanionBuilder,
+      (BugReportRow, $$BugReportsTableReferences),
+      BugReportRow,
+      PrefetchHooks Function({bool userId, bool mediaAttachmentsRefs})
+    >;
+typedef $$MediaAttachmentsTableCreateCompanionBuilder =
+    MediaAttachmentsCompanion Function({
+      required String id,
+      required String bugReportId,
+      required String filePath,
+      required String fileName,
+      required MediaType mediaType,
+      required int fileSize,
+      Value<String?> publicUri,
+      Value<String?> publicFileName,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$MediaAttachmentsTableUpdateCompanionBuilder =
+    MediaAttachmentsCompanion Function({
+      Value<String> id,
+      Value<String> bugReportId,
+      Value<String> filePath,
+      Value<String> fileName,
+      Value<MediaType> mediaType,
+      Value<int> fileSize,
+      Value<String?> publicUri,
+      Value<String?> publicFileName,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$MediaAttachmentsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $MediaAttachmentsTable,
+          MediaAttachmentRow
+        > {
+  $$MediaAttachmentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BugReportsTable _bugReportIdTable(_$AppDatabase db) => db.bugReports
+      .createAlias('media_attachments__bug_report_id__bug_reports__id');
+
+  $$BugReportsTableProcessedTableManager get bugReportId {
+    final $_column = $_itemColumn<String>('bug_report_id')!;
+
+    final manager = $$BugReportsTableTableManager(
+      $_db,
+      $_db.bugReports,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_bugReportIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MediaAttachmentsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaAttachmentsTable> {
+  $$MediaAttachmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<MediaType, MediaType, String> get mediaType =>
+      $composableBuilder(
+        column: $table.mediaType,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get fileSize => $composableBuilder(
+    column: $table.fileSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicUri => $composableBuilder(
+    column: $table.publicUri,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicFileName => $composableBuilder(
+    column: $table.publicFileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BugReportsTableFilterComposer get bugReportId {
+    final $$BugReportsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.bugReportId,
+      referencedTable: $db.bugReports,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BugReportsTableFilterComposer(
+            $db: $db,
+            $table: $db.bugReports,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaAttachmentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaAttachmentsTable> {
+  $$MediaAttachmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaType => $composableBuilder(
+    column: $table.mediaType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileSize => $composableBuilder(
+    column: $table.fileSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicUri => $composableBuilder(
+    column: $table.publicUri,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicFileName => $composableBuilder(
+    column: $table.publicFileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BugReportsTableOrderingComposer get bugReportId {
+    final $$BugReportsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.bugReportId,
+      referencedTable: $db.bugReports,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BugReportsTableOrderingComposer(
+            $db: $db,
+            $table: $db.bugReports,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaAttachmentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaAttachmentsTable> {
+  $$MediaAttachmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get filePath =>
+      $composableBuilder(column: $table.filePath, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MediaType, String> get mediaType =>
+      $composableBuilder(column: $table.mediaType, builder: (column) => column);
+
+  GeneratedColumn<int> get fileSize =>
+      $composableBuilder(column: $table.fileSize, builder: (column) => column);
+
+  GeneratedColumn<String> get publicUri =>
+      $composableBuilder(column: $table.publicUri, builder: (column) => column);
+
+  GeneratedColumn<String> get publicFileName => $composableBuilder(
+    column: $table.publicFileName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BugReportsTableAnnotationComposer get bugReportId {
+    final $$BugReportsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.bugReportId,
+      referencedTable: $db.bugReports,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BugReportsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.bugReports,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaAttachmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaAttachmentsTable,
+          MediaAttachmentRow,
+          $$MediaAttachmentsTableFilterComposer,
+          $$MediaAttachmentsTableOrderingComposer,
+          $$MediaAttachmentsTableAnnotationComposer,
+          $$MediaAttachmentsTableCreateCompanionBuilder,
+          $$MediaAttachmentsTableUpdateCompanionBuilder,
+          (MediaAttachmentRow, $$MediaAttachmentsTableReferences),
+          MediaAttachmentRow,
+          PrefetchHooks Function({bool bugReportId})
+        > {
+  $$MediaAttachmentsTableTableManager(
+    _$AppDatabase db,
+    $MediaAttachmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaAttachmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaAttachmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaAttachmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> bugReportId = const Value.absent(),
+                Value<String> filePath = const Value.absent(),
+                Value<String> fileName = const Value.absent(),
+                Value<MediaType> mediaType = const Value.absent(),
+                Value<int> fileSize = const Value.absent(),
+                Value<String?> publicUri = const Value.absent(),
+                Value<String?> publicFileName = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaAttachmentsCompanion(
+                id: id,
+                bugReportId: bugReportId,
+                filePath: filePath,
+                fileName: fileName,
+                mediaType: mediaType,
+                fileSize: fileSize,
+                publicUri: publicUri,
+                publicFileName: publicFileName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String bugReportId,
+                required String filePath,
+                required String fileName,
+                required MediaType mediaType,
+                required int fileSize,
+                Value<String?> publicUri = const Value.absent(),
+                Value<String?> publicFileName = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => MediaAttachmentsCompanion.insert(
+                id: id,
+                bugReportId: bugReportId,
+                filePath: filePath,
+                fileName: fileName,
+                mediaType: mediaType,
+                fileSize: fileSize,
+                publicUri: publicUri,
+                publicFileName: publicFileName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$MediaAttachmentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({bugReportId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (bugReportId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.bugReportId,
+                                referencedTable:
+                                    $$MediaAttachmentsTableReferences
+                                        ._bugReportIdTable(db),
+                                referencedColumn:
+                                    $$MediaAttachmentsTableReferences
+                                        ._bugReportIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MediaAttachmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaAttachmentsTable,
+      MediaAttachmentRow,
+      $$MediaAttachmentsTableFilterComposer,
+      $$MediaAttachmentsTableOrderingComposer,
+      $$MediaAttachmentsTableAnnotationComposer,
+      $$MediaAttachmentsTableCreateCompanionBuilder,
+      $$MediaAttachmentsTableUpdateCompanionBuilder,
+      (MediaAttachmentRow, $$MediaAttachmentsTableReferences),
+      MediaAttachmentRow,
+      PrefetchHooks Function({bool bugReportId})
+    >;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$FeedbackUsersTableTableManager get feedbackUsers =>
+      $$FeedbackUsersTableTableManager(_db, _db.feedbackUsers);
+  $$BugReportsTableTableManager get bugReports =>
+      $$BugReportsTableTableManager(_db, _db.bugReports);
+  $$MediaAttachmentsTableTableManager get mediaAttachments =>
+      $$MediaAttachmentsTableTableManager(_db, _db.mediaAttachments);
+}

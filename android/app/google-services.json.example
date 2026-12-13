@@ -1,0 +1,37 @@
+{
+  "_comment": [
+    "Template only. Download the real file from the Firebase console:",
+    "Project settings -> Your apps -> Android app -> google-services.json,",
+    "and save it as android/app/google-services.json (git-ignored).",
+    "The Android package name must be com.remoteward.feedback_app and the",
+    "app's SHA-1 (and SHA-256 for release) fingerprints must be registered,",
+    "or Google Sign-In returns no ID token."
+  ],
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "your-firebase-project-id",
+    "storage_bucket": "your-firebase-project-id.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": {
+          "package_name": "com.remoteward.feedback_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_YOUR_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
